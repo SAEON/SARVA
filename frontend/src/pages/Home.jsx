@@ -24,6 +24,7 @@ import ulLogo from "../assets/cgc/ul.png";
 import wsuLogo from "../assets/cgc/wsu.png";
 import nwuLogo from "../assets/cgc/nwu-acronym-purple.png";
 import vendaLogo from "../assets/cgc/Uni_Ven.png";
+import ukznLogo from "../assets/cgc/ukzn.png";
 import nwoLogo from "../assets/logos/NWO.svg";
 import elNinoNewsImage from "../assets/news/el-nino-pacific.png";
 import dstiLogo from "../assets/logos/DSTI.png";
@@ -1977,6 +1978,7 @@ export default function Home() {
                             <a href="https://wsu.ac.za/" target="_blank" rel="noreferrer" aria-label="Walter Sisulu University website"><img src={wsuLogo} alt="Walter Sisulu University" /></a>
                             <a href="https://www.nwu.ac.za/" target="_blank" rel="noreferrer" aria-label="North-West University website"><img src={nwuLogo} alt="North-West University" /></a>
                             <a href="https://www.univen.ac.za/" target="_blank" rel="noreferrer" aria-label="University of Venda website"><img src={vendaLogo} alt="University of Venda" /></a>
+                            <a href="https://ukzn.ac.za/" target="_blank" rel="noreferrer" aria-label="University of KwaZulu-Natal website"><img src={ukznLogo} alt="University of KwaZulu-Natal" /></a>
                             <a className="is-nwo" href="https://www.nwo.nl/en" target="_blank" rel="noreferrer" aria-label="NWO website"><img src={nwoLogo} alt="NWO" /></a>
                             <a href="https://www.dsti.gov.za/" target="_blank" rel="noreferrer" aria-label="DSTI website">
                                 <img src={dstiLogo} alt="Department of Science, Technology and Innovation" />

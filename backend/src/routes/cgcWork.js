@@ -8,7 +8,7 @@ import path from 'node:path';
 import {createWriteStream} from 'node:fs';
 import {Transform} from 'node:stream';
 import {pipeline} from 'node:stream/promises';
-export const centres=['spu','ufs','ufh','ul','wsu','nwu','univen'];
+export const centres=['spu','ufs','ufh','ul','wsu','nwu','univen','ukzn'];
 const kinds=['paper','dataset','report','tool','case-study','collection','news'],access=['not-stated','open','on-request','restricted'],MAX=100*1024*1024;
 const types={pdf:'application/pdf',csv:'text/csv',txt:'text/plain',json:'application/json',geojson:'application/geo+json',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg'};
 const fail=(status,message)=>Object.assign(new Error(message),{status});
