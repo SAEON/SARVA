@@ -17,4 +17,21 @@ The preview frontend proxies `/api/` and `/public/` to `sarva-cgc-ukzn-api:5050`
 
 ## Deployment requirements
 
-Local verification complete; production acceptance is pending. Apply migration `074_cgc_ukzn.sql` using the normal migration runner and deploy both the rebuilt backend and frontend. Preserve existing environment, auth secrets, uploads and databases. There are no auth or notification source changes. PR #79 contains the reviewed Partners/directory and Contact presentation updates; this follow-up completes UKZN submission support. Both must be included in the release.
+Production accepted by the operator on 9 December 2026; details and evidence limits are recorded below. Apply migration `074_cgc_ukzn.sql` using the normal migration runner and deploy both the rebuilt backend and frontend. Preserve existing environment, auth secrets, uploads and databases. There are no auth or notification source changes. PR #79 contains the reviewed Partners/directory and Contact presentation updates; this follow-up completes UKZN submission support. Both must be included in the release.
+
+## Production handover — 9 December 2026 (SAST)
+
+Release: PR #80 merged as `33b1b37a757caaf64f47039caeccf8ee1de86568`, atomically incorporating PR #79 and complete UKZN support. The server previously ran `e1a1d15`, so this release also includes the previously merged About, Explore, Contact and Partners updates, including Explore filtering and scroll restoration; the accumulated release is not solely cosmetic.
+
+Operator terminal output confirms:
+- Database archive verified, CGC uploads copied and rollback images retained under `/home/marc/sarva-backups/before-ukzn-20261209-080001`. Backup marker: `/var/backups/sarva-ukzn-backup.txt`.
+- Backend and frontend builds passed with running container IDs unchanged during the build stage.
+- Migration `074_cgc_ukzn.sql` applied; the saved-affiliation constraint includes all eight centre codes.
+- Backend updated and candidate frontend prepared on 8090 while the previous live frontend remained on 8091. Prepared candidate ID: `36d20e5eaa2b365654bfde78a7b40219c58079e9e453868a7c103a1e72037182`.
+- Frontend recovery backup: `/var/backups/sarva-frontend-bluegreen/20261209-060838`; rollback tag: `sarva-frontend:rollback-bluegreen-20261209-060838`.
+
+After receiving the switch and health-check commands, the operator reported “ok all working” and requested handover/cleanup. Production acceptance is operator-reported: the final switch status, per-endpoint results and individual authenticated-flow results were not pasted into this chat. Before release, server output showed the Lab, tracker, WEF and databases running, and Lab PostGIS responded with 3.6.4.
+
+Preserve the latest frontend/backend rollback images, both frontend slots, database volumes, CGC uploads, configuration and recovery backups. Authentication and notification implementation files are unchanged by the UKZN completion. Do not replace Lab, notice board, tracker, WEF, Martin or database services for cleanup.
+
+Cleanup is pending operator confirmation. Limit it to unused Docker build cache older than 24 hours; compare running container IDs and check SARVA, CGC API, WEF, Lab, tracker and PostGIS before and after. Do not run image/volume/system pruning or remove backups. Keep the release rollback images above. This documentation update requires no application rebuild or deployment.
