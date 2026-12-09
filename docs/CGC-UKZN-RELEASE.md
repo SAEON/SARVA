@@ -35,3 +35,7 @@ After receiving the switch and health-check commands, the operator reported “o
 Preserve the latest frontend/backend rollback images, both frontend slots, database volumes, CGC uploads, configuration and recovery backups. Authentication and notification implementation files are unchanged by the UKZN completion. Do not replace Lab, notice board, tracker, WEF, Martin or database services for cleanup.
 
 Cleanup is pending operator confirmation. Limit it to unused Docker build cache older than 24 hours; compare running container IDs and check SARVA, CGC API, WEF, Lab, tracker and PostGIS before and after. Do not run image/volume/system pruning or remove backups. Keep the release rollback images above. This documentation update requires no application rebuild or deployment.
+
+## Cleanup confirmed — 9 December 2026 (SAST)
+
+Operator terminal output confirms the prescribed cleanup completed: unused Docker build cache older than 24 hours reclaimed 337.1 MB. Running container IDs remained unchanged. All seven HTTP checks returned 200: SARVA homepage, health and CGC work API; WEF Nexus; Lab homepage and health; and El Niño tracker. The Lab database returned PostGIS 3.6.4. All images, latest rollback references, persistent volumes, uploads and recovery backups were retained. No runtime services were replaced during cleanup. These endpoint checks supplement the operator's prior acceptance; they do not independently exercise authenticated login, submissions or notifications. No further cleanup is required for this release.
