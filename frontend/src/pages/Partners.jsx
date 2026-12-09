@@ -9,6 +9,7 @@ import ulLogo from "../assets/cgc/ul.png";
 import wsuLogo from "../assets/cgc/wsu.png";
 import nwuLogo from "../assets/cgc/nwu-acronym-purple.png";
 import vendaLogo from "../assets/cgc/Uni_Ven.png";
+import ukznLogo from "../assets/cgc/ukzn.png";
 
 const wefUrl = import.meta.env.VITE_WEF_NEXUS_URL || "/wef-nexus/";
 const dsLabUrl = import.meta.env.VITE_DSLAB_URL || "https://ds-lab.saeon.ac.za/";
@@ -21,6 +22,7 @@ const universityLogos = [
     ["Walter Sisulu University", wsuLogo],
     ["North-West University", nwuLogo],
     ["University of Venda", vendaLogo],
+    ["University of KwaZulu-Natal", ukznLogo],
 ];
 
 const partnerLogos = [
@@ -51,7 +53,7 @@ export default function Partners() {
             <article className="sarva-partners__card sarva-partners__card--featured">
                 <span className="sarva-partners__tag">UNIVERSITY RESEARCH NETWORK</span>
                 <h2>Centres for Global Change</h2>
-                <p>Sol Plaatje · Free State · Fort Hare · Limpopo · Walter Sisulu · North-West · Venda</p>
+                <p>Sol Plaatje · Free State · Fort Hare · Limpopo · Walter Sisulu · North-West · Venda · University of KwaZulu-Natal</p>
                 <Link className="sarva-partners__action" to="/partners/centres-for-global-change">Explore centres →</Link>
             </article>
         </section>

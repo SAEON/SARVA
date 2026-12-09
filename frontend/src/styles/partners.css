@@ -195,7 +195,7 @@
 
 .sarva-partners__logoStrip ul {
     display: grid;
-    grid-template-columns: 0.65fr 1.65fr repeat(7, minmax(0, 1fr));
+    grid-template-columns: 0.65fr 1.65fr repeat(8, minmax(0, 1fr));
     margin: 0;
     padding: 0;
     list-style: none;

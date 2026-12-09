@@ -8,6 +8,7 @@ import ulLogo from "../assets/cgc/ul.png";
 import wsuLogo from "../assets/cgc/wsu.png";
 import nwuLogo from "../assets/cgc/nwu-acronym-purple.png";
 import vendaLogo from "../assets/cgc/Uni_Ven.png";
+import ukznLogo from "../assets/cgc/ukzn.png";
 
 const centres = [
     {name:"Sol Plaatje University", location:"Kimberley · Northern Cape", logo:spuLogo, text:"Research on global-change risks and vulnerabilities in arid landscapes, with postgraduate training and locally relevant research.", href:"https://www.spu.ac.za/index.php/centre-for-global-change/", action:"Visit the centre"},
@@ -17,6 +18,7 @@ const centres = [
     {name:"Walter Sisulu University", location:"Eastern Cape", logo:wsuLogo, text:"Research and knowledge sharing on food and water security, climate change, environmental management and biodiversity for communities and municipalities.", href:"https://wsu.ac.za/en/risk-vulnerability-science-centre", action:"Visit the centre", note:"The university page retains the earlier Risk & Vulnerability Science Centre heading."},
     {name:"North-West University", location:"North West", logo:nwuLogo, text:"Research and postgraduate development in global change, supporting knowledge and solutions for environmental and societal challenges.", href:"https://www.nwu.ac.za/", action:"Visit the university"},
     {name:"University of Venda", location:"Limpopo", logo:vendaLogo, text:"Research and postgraduate development in global change, with a focus on environmental sustainability and community needs.", href:"https://www.univen.ac.za/", action:"Visit the university"},
+    {name:"University of KwaZulu-Natal", location:"KwaZulu-Natal", logo:ukznLogo, text:"Explore the University of KwaZulu-Natal's research, postgraduate training and collaboration across environmental and global-change topics.", href:"https://ukzn.ac.za/", action:"Visit the university"},
 ];
 
 export default function CentresGlobalChange() {

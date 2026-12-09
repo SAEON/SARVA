@@ -3,102 +3,169 @@
 }
 
 .sarva-contact {
-    padding-bottom: 36px;
-    background: var(--page-bg);
-    color: var(--text);
-    font-family: "Times New Roman", Times, serif;
+    --contact-ink: #18392f;
+    --contact-green: #244d3c;
+    --contact-muted: #52685f;
+    --contact-paper: #f7f5ef;
+    --contact-white: #fffefa;
+    --contact-line: #dce2d8;
+    --contact-peach: #f1dfd4;
+    padding: 18px 24px 36px;
+    background: var(--contact-paper);
+    color: var(--contact-ink);
+    font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
+}
+
+.sarva-contact__options {
+    width: min(100%, 1100px);
+    margin-inline: auto;
 }
 
 .sarva-contact__heading {
-    padding: 22px max(11px, calc((100% - var(--container)) / 2)) 24px;
-    background: var(--accent-soft);
+    box-sizing: border-box;
+    width: 100%;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.7fr);
+    gap: 32px;
+    align-items: end;
+    overflow: hidden;
+    padding: clamp(28px, 5vw, 58px);
+    border-radius: 22px;
+    background: linear-gradient(120deg, var(--contact-peach) 0%, #f5e9dc 58%, #e6eee4 100%);
+}
+
+.sarva-contact__heading::after {
+    position: absolute;
+    top: -126px;
+    right: -92px;
+    width: 270px;
+    height: 270px;
+    border: 1px solid rgb(36 77 60 / 14%);
+    border-radius: 50%;
+    box-shadow: 0 0 0 24px rgb(255 255 255 / 12%), 0 0 0 50px rgb(255 255 255 / 10%);
+    content: "";
+    pointer-events: none;
 }
 
 .sarva-contact p {
     margin: 0;
     font-size: 15px;
-    line-height: 1.55;
-}
-
-.sarva-contact__heading > div > p:last-child {
-    font-size: 18px;
-    line-height: 1.65;
+    line-height: 1.6;
 }
 
 .sarva-contact .sarva-contact__eyebrow {
-    margin-bottom: 12px;
-    color: var(--accent-strong);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+    color: #8d4e32;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
 }
 
 .sarva-contact__heading h1 {
-    margin: 0 0 12px;
-    color: var(--accent-strong);
-    font-size: clamp(32px, 4vw, 48px);
-    font-weight: 700;
-    line-height: 1.12;
+    max-width: 650px;
+    margin: 0;
+    color: var(--contact-ink);
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 750;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+}
+
+.sarva-contact .sarva-contact__intro {
+    position: relative;
+    z-index: 1;
+    max-width: 390px;
+    padding: 18px 0 4px 24px;
+    border-left: 1px solid rgb(36 77 60 / 22%);
+    color: #3f5c50;
+    font-size: 18px;
+    line-height: 1.65;
 }
 
 .sarva-contact__options {
     box-sizing: border-box;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-    max-width: 929px;
-    margin-inline: auto;
-    padding: 20px 6px 0;
+    gap: 20px;
+    padding-top: 24px;
 }
 
 .sarva-contact__card {
     box-sizing: border-box;
     display: flex;
+    min-height: 300px;
     flex-direction: column;
-    min-height: 372px;
-    padding: 20px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface);
+    padding: clamp(22px, 3vw, 34px);
+    border: 1px solid var(--contact-line);
+    border-radius: 16px;
+    background: var(--contact-white);
+    box-shadow: 0 8px 26px rgb(28 54 42 / 5%);
+}
+
+.sarva-contact__cardTop {
+    display: flex;
+    align-items: center;
+    gap: 14px;
 }
 
 .sarva-contact__icon {
     display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
     place-items: center;
-    width: 55px;
-    height: 55px;
-    border-radius: 10px;
-    background: var(--primary-soft);
-    color: var(--primary-strong);
+    border-radius: 14px;
+    background: #e8eee5;
+    color: var(--contact-green);
 }
 
 .sarva-contact__icon svg {
-    width: 25px;
-    height: 25px;
+    width: 23px;
+    height: 23px;
+}
+
+.sarva-contact__cardIndex {
+    margin-left: auto;
+    color: #71847a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
 }
 
 .sarva-contact__card h2 {
-    margin: 18px 0;
-    color: var(--primary-strong);
-    font-size: clamp(20px, 1.65vw, 24px);
+    margin: 22px 0 8px;
+    color: var(--contact-ink);
+    font-size: 24px;
     font-weight: 700;
+    letter-spacing: -0.025em;
     line-height: 1.25;
 }
 
+.sarva-contact__card > p {
+    max-width: 440px;
+    color: var(--contact-muted);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
 .sarva-contact__details {
-    padding-top: 24px;
-    margin-top: 24px;
-    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 28px;
 }
 
 .sarva-contact .sarva-contact__hint {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-    color: var(--primary);
-    font-size: 14px;
+    gap: 9px;
+    color: var(--contact-muted);
+    font-size: 13px;
 }
 
 .sarva-contact__hint svg {
@@ -110,49 +177,75 @@
 .sarva-contact__action,
 .sarva-contact__email {
     box-sizing: border-box;
-    display: flex;
+    display: inline-flex;
+    min-height: 48px;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    min-height: 62px;
-    padding: 12px 14px;
-    border: 1px solid var(--primary-strong);
-    border-radius: 7px;
+    justify-content: center;
+    gap: 14px;
+    padding: 10px 16px;
+    border-radius: 9px;
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
 }
 
 .sarva-contact__action {
-    background: var(--primary-strong);
+    background: var(--contact-green);
     color: #fff;
 }
 
 .sarva-contact__action:hover {
-    background: var(--primary);
+    background: var(--contact-ink);
 }
 
 .sarva-contact__email {
-    color: var(--primary-strong);
+    padding-inline: 0;
+    color: var(--contact-green);
     overflow-wrap: anywhere;
+    text-underline-offset: 4px;
 }
 
 .sarva-contact__email:hover {
-    background: var(--primary-soft);
+    color: var(--contact-ink);
+    text-decoration: underline;
 }
 
 .sarva-contact a:focus-visible {
-    outline: 3px solid var(--accent-strong);
+    outline: 3px solid #9f4d32;
     outline-offset: 3px;
 }
 
-@media (max-width: 620px) {
+@media (max-width: 700px) {
+    .sarva-contact {
+        padding: 16px 16px 28px;
+    }
+
+    .sarva-contact__heading {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .sarva-contact .sarva-contact__intro {
+        max-width: 430px;
+        padding: 0 0 0 16px;
+    }
+
     .sarva-contact__options {
         grid-template-columns: minmax(0, 1fr);
-        padding-inline: 12px;
     }
 
     .sarva-contact__card {
-        min-height: 0;
+        min-height: 270px;
+    }
+}
+
+@media (max-width: 420px) {
+    .sarva-contact__details {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sarva-contact__email {
+        justify-content: flex-start;
     }
 }

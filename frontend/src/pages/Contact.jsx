@@ -8,17 +8,20 @@ export default function Contact() {
                 <div>
                     <p className="sarva-contact__eyebrow">Get in touch</p>
                     <h1>Contact SARVA</h1>
-                    <p>Questions, feedback or collaboration opportunities? Connect with our team.</p>
                 </div>
+                <p className="sarva-contact__intro">Questions, feedback or collaboration opportunities? Connect with our team.</p>
             </header>
 
             <div className="sarva-contact__options">
                 <section className="sarva-contact__card" aria-labelledby="contact-feedback-title">
-                    <div className="sarva-contact__icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M13 10a2 2 0 0 1-2 2H6l-4 4V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2z" />
-                            <path d="M17 9h2a2 2 0 0 1 2 2v10l-4-4h-5a2 2 0 0 1-2-2" />
-                        </svg>
+                    <div className="sarva-contact__cardTop">
+                        <div className="sarva-contact__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M13 10a2 2 0 0 1-2 2H6l-4 4V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2z" />
+                                <path d="M17 9h2a2 2 0 0 1 2 2v10l-4-4h-5a2 2 0 0 1-2-2" />
+                            </svg>
+                        </div>
+                        <span className="sarva-contact__cardIndex" aria-hidden="true">01 / FEEDBACK</span>
                     </div>
                     <h2 id="contact-feedback-title">Issues &amp; feedback</h2>
                     <p>Report technical issues, ask questions or suggest improvements to the SARVA platform.</p>
@@ -36,10 +39,13 @@ export default function Contact() {
                 </section>
 
                 <section className="sarva-contact__card" aria-labelledby="contact-email-title">
-                    <div className="sarva-contact__icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="m4.5 7 7.5 6 7.5-6" />
-                        </svg>
+                    <div className="sarva-contact__cardTop">
+                        <div className="sarva-contact__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="m4.5 7 7.5 6 7.5-6" />
+                            </svg>
+                        </div>
+                        <span className="sarva-contact__cardIndex" aria-hidden="true">02 / ENQUIRIES</span>
                     </div>
                     <h2 id="contact-email-title">Email SARVA</h2>
                     <p>Contact our team for general enquiries, research partnerships and collaboration opportunities.</p>
