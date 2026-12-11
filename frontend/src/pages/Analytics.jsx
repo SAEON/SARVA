@@ -1,5 +1,6 @@
 import {reportText,downloadText} from '../config/analyticsText';
 import AnalyticsAudience from '../components/AnalyticsAudience';
+import AnalyticsReport from '../components/AnalyticsReport';
 import { useEffect, useState } from 'react';
 import { useCurrentUser } from '../hooks/useCurrentUser';
 import AuthPanel from '../components/AuthPanel';
@@ -49,6 +50,7 @@ function Dashboard({ token }) {
     {loading && <p role="status">Loading local analytics…</p>}
     {error && <p role="alert" className="analytics-notice">{error}. Check your login and local backend, then refresh.</p>}
     {data && <>
+      <AnalyticsReport key={`${result.from}:${result.to}:${result.generatedAt}`} report={result} />
       <section className="analytics-panel"><h2>Plain-text activity report</h2><p>Visits, tracked active accounts, registrations and most-used pages and interactions for the applied dates.</p><textarea aria-label="Plain-text activity report" readOnly rows={12} style={{width:'100%'}} value={reportText(result)}/><div className="analytics-report-actions"><button onClick={async()=>{try{await navigator.clipboard.writeText(reportText(result));setCopyStatus('Report copied.');}catch{setCopyStatus('Copy unavailable. Select the report text or download it.');}}}>Copy report</button><button onClick={()=>downloadText(reportText(result),`sarva-activity-${result.from}-${result.to}.txt`)}>Download .txt</button><span role="status">{copyStatus}</span></div></section>
       <div className="analytics-report-actions"><button type="button" onClick={() => downloadCsv(reportCsv(result), `sarva-analytics-${result.from}-${result.to}.csv`)}>Export report CSV</button><button type="button" onClick={() => window.print()}>Print / save PDF</button></div>
       <p className="analytics-meta">Reporting period: {result.from} to {result.to}, inclusive ({result.days} days, SAST). Generated {date(result.generatedAt)}. Coverage shows the current database snapshot.</p>
