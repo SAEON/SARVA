@@ -1,4 +1,5 @@
 import { visitorIpHash } from '../utils/analyticsVisitor.js';
+import { reportGeographyQueries } from './analyticsReportQueries.js';
 import { Router } from 'express';
 import { pool } from '../db/pool.js';
 import { analyticsIdentity, interactionFields } from '../utils/analyticsIdentity.js';
@@ -97,6 +98,7 @@ analyticsRouter.get('/analytics/summary', (req, res, next) => {
       JOIN sarva.auth_role r ON r.id=ur.role_id WHERE u.id=$1 AND u.is_active AND r.name='admin'`, [req.authUser.sub]);
     if (!access.rowCount) return res.status(403).json({ message: 'Admin access required' });
     const queries = {
+      ...Object.fromEntries(Object.entries(reportGeographyQueries).map(([name, [sql]]) => [name, [sql, range]])),
       usage: [`SELECT count(*) FILTER (WHERE kind='page')::int AS views,
         count(DISTINCT session_id) FILTER (WHERE kind='page')::int AS sessions,
         count(DISTINCT user_id) FILTER (WHERE kind IN ('page','click','interaction'))::int AS active_accounts,
@@ -184,7 +186,9 @@ analyticsRouter.get('/analytics/summary', (req, res, next) => {
       try { data[name] = (await pool.query(sql, args)).rows; }
       catch { data[name] = null; unavailable.push(name); }
     }));
-    res.json({ data, unavailable, days, from, to, generatedAt: new Date().toISOString() });
+    const globalViewsTruncated = (data.globalViews?.length || 0) > 1000;
+    if (globalViewsTruncated) data.globalViews = data.globalViews.slice(0, 1000);
+    res.json({ data, unavailable, days, from, to, generatedAt: new Date().toISOString(), limits: { globalViews: 1000, globalViewsTruncated } });
   } catch {
     res.status(503).json({ message: 'Analytics database unavailable' });
   }
